@@ -1,0 +1,13 @@
+{
+  "name": "openclaw-rocketchat-bot",
+  "version": "1.0.0",
+  "description": "Rocket.Chat bot powered by OpenClaw via ClawGate",
+  "main": "bot.js",
+  "type": "module",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "@rocket.chat/sdk": "^1.3.0"
+  }
+}

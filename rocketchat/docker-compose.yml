@@ -1,0 +1,67 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo:6.0
+    restart: always
+    volumes:
+      - mongodb_data:/data/db
+    command: mongod --oplogSize 128 --replSet rs0
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mongo-init-replica:
+    image: mongo:6.0
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    command: >
+      mongosh --host mongodb --eval "
+        try { rs.status() }
+        catch(e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongodb:27017' }] }) }
+      "
+    restart: "no"
+
+  rocketchat:
+    image: registry.rocket.chat/rocketchat/rocket.chat:latest
+    restart: always
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    environment:
+      MONGO_URL: ${MONGO_URL:-mongodb://mongodb:27017/rocketchat?replicaSet=rs0}
+      MONGO_OPLOG_URL: mongodb://mongodb:27017/local?replicaSet=rs0
+      ROOT_URL: ${ROOT_URL:-http://localhost:3000}
+      PORT: "3000"
+      DEPLOY_METHOD: docker
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASS: ${ADMIN_PASS:-admin123}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: curl -f http://localhost:3000/api/info || exit 1
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  openclaw-bot:
+    build: ./openclaw-bot
+    restart: always
+    depends_on:
+      rocketchat:
+        condition: service_healthy
+    environment:
+      ROCKETCHAT_URL: http://rocketchat:3000
+      BOT_USERNAME: ${BOT_USERNAME:-ai-assistant}
+      BOT_PASSWORD: ${BOT_PASSWORD:-bot123}
+      CLAWGATE_API_KEY: ${CLAWGATE_API_KEY}
+      CLAWGATE_BASE_URL: ${CLAWGATE_BASE_URL:-https://xiaoclaw.com}
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-claude-sonnet-4-5-20250514}
+      MAX_TOKENS: ${MAX_TOKENS:-4096}
+
+volumes:
+  mongodb_data:

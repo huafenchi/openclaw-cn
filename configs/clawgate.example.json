@@ -1,0 +1,7 @@
+{
+  "clawgate": {
+    "baseUrl": "https://xiaoclaw.com",
+    "apiKey": "sk-cg-你的Key",
+    "api": "anthropic-messages"
+  }
+}

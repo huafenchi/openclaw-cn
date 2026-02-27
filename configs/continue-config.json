@@ -1,0 +1,28 @@
+{
+  "models": [{
+    "title": "Claude Sonnet 4.5 (ClawGate)",
+    "provider": "openai",
+    "model": "claude-sonnet-4-5-20250514",
+    "apiBase": "https://xiaoclaw.com/v1",
+    "apiKey": "sk-cg-你的Key"
+  }, {
+    "title": "Claude Opus 4.6 (ClawGate)",
+    "provider": "openai",
+    "model": "claude-opus-4-6-20260205",
+    "apiBase": "https://xiaoclaw.com/v1",
+    "apiKey": "sk-cg-你的Key"
+  }, {
+    "title": "GPT-5.2 (ClawGate)",
+    "provider": "openai",
+    "model": "gpt-5.2",
+    "apiBase": "https://xiaoclaw.com/v1",
+    "apiKey": "sk-cg-你的Key"
+  }],
+  "tabAutocompleteModel": {
+    "title": "Claude Haiku (ClawGate)",
+    "provider": "openai",
+    "model": "claude-haiku-4-5-20250514",
+    "apiBase": "https://xiaoclaw.com/v1",
+    "apiKey": "sk-cg-你的Key"
+  }
+}
