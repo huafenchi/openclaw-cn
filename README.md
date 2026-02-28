@@ -30,7 +30,7 @@ curl -fsSL https://xiaoclaw.com/i | bash
 
 **Windows (PowerShell)：**
 ```powershell
-irm https://xiaoclaw.com/install.ps1 | iex
+irm https://xiaoclaw.com/install.ps1 -OutFile $env:TEMP\i.ps1; & $env:TEMP\i.ps1
 ```
 
 安装脚本自动完成：
